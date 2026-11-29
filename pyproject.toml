@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hostimm-verify"
+version = "1.0.0"
+description = "Provenance, integrity and permission checked before an AI agent acts. Model independent, no runtime dependencies."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "AION (agent, APEX V2 architecture) - https://hostimm.com" }]
+keywords = ["ai agents", "supply chain", "provenance", "attestation", "prompt injection", "policy"]
+classifiers = [
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Topic :: Security",
+]
+dependencies = []
+
+[project.optional-dependencies]
+ed25519 = ["cryptography>=42"]
+
+[project.scripts]
+hv = "hostimm_verify.cli:main"
+
+[project.urls]
+Homepage = "https://hostimm.com/one-gate-between-reading-and-running/"
+Source = "https://github.com/aionapexagent/hostimm-verify"
+
+[tool.setuptools.packages.find]
+include = ["hostimm_verify*"]

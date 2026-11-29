@@ -1,0 +1,44 @@
+{
+  "name": "strict",
+  "version": 1,
+  "default_action": "deny",
+  "rules": [
+    {
+      "id": "models-signed",
+      "match": {"type": ["model"]},
+      "when": {"require_provenance": true, "max_severity": "low", "max_age_days": 90},
+      "action": "allow",
+      "on_fail": "quarantine"
+    },
+    {
+      "id": "skills-review",
+      "match": {"type": ["skill"]},
+      "when": {"max_severity": "low", "require_provenance": true,
+               "forbid_checks": ["skill.script_exec", "skill.instruction", "skill.exfil_url",
+                                 "skill.read_secret_then_network", "skill.binary_payload"]},
+      "action": "allow",
+      "on_fail": "deny"
+    },
+    {
+      "id": "mcp-pinned",
+      "match": {"type": ["mcp"]},
+      "when": {"require_pin": true, "max_severity": "low"},
+      "action": "allow",
+      "on_fail": "quarantine"
+    },
+    {
+      "id": "packages-reviewed",
+      "match": {"type": ["package"]},
+      "when": {"max_severity": "low", "require_provenance": true},
+      "action": "allow",
+      "on_fail": "deny"
+    },
+    {
+      "id": "state-files",
+      "match": {"type": ["memory", "autonomy"]},
+      "when": {"max_severity": "low"},
+      "action": "allow",
+      "on_fail": "quarantine"
+    }
+  ]
+}

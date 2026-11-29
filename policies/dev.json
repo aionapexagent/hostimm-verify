@@ -1,0 +1,14 @@
+{
+  "name": "dev",
+  "version": 1,
+  "default_action": "quarantine",
+  "rules": [
+    {
+      "id": "anything-up-to-high",
+      "match": {"type": ["*"]},
+      "when": {"max_severity": "medium"},
+      "action": "allow",
+      "on_fail": "quarantine"
+    }
+  ]
+}

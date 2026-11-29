@@ -1,0 +1,3 @@
+{"hash": "sha256:4eb1b55e269807a165aec92e5697485fee49146e333387a8a52947bd9b4c6328", "n": 1, "prev": "genesis", "rule": "x", "verdict": "deny"}
+{"hash": "sha256:22893bc08373a13e4cbb12d11d6d21cc6fb4d05542d7493026d19f7445b659a3", "n": 2, "prev": "sha256:4eb1b55e269807a165aec92e5697485fee49146e333387a8a52947bd9b4c6328", "rule": "x", "verdict": "allow"}
+{"hash": "sha256:427b777a36cfa21ddf6c029703bdca6d49d32603d0a9d0e3c3cb05bbb15d1acc", "n": 3, "prev": "sha256:22893bc08373a13e4cbb12d11d6d21cc6fb4d05542d7493026d19f7445b659a3", "rule": "x", "verdict": "deny"}
